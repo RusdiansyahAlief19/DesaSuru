@@ -1,4 +1,6 @@
+'use client';
 import Link from 'next/link';
+import { useState } from 'react';
 
 const links = [
   { href: '/', label: 'Beranda' },
@@ -9,15 +11,22 @@ const links = [
 ];
 
 export default function Header({ active }) {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <header className="site-header">
-      <div className="wrap">
+      <div className="wrap" style={{ position: 'relative' }}>
         <Link href="/" className="brand">
           <span className="mark">◈</span> Desa Suru
         </Link>
-        <nav className="nav">
+        <button className="mobile-menu-btn" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav className={`nav ${isOpen ? 'open' : ''}`}>
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className={active === l.href ? 'active' : ''}>
+            <Link key={l.href} href={l.href} className={active === l.href ? 'active' : ''} onClick={() => setIsOpen(false)}>
               {l.label}
             </Link>
           ))}
